@@ -1,0 +1,65 @@
+{
+  "name": "sql-worksheet-connection-label",
+  "displayName": "SQL Worksheet Connection Label",
+  "description": "Shows the connection of an Oracle SQL Developer worksheet in its tab title.",
+  "version": "1.0.0",
+  "publisher": "DeEskalator",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1E2230",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "oracle",
+    "sql developer",
+    "worksheet",
+    "connection",
+    "tab title"
+  ],
+  "extensionDependencies": [
+    "Oracle.sql-developer"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:oracle-sql"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package",
+    "publish": "npx --yes @vscode/vsce publish"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "sqlWorksheetLabel.showLog",
+        "title": "Show Log",
+        "category": "SQL Worksheet Label"
+      }
+    ],
+    "configuration": {
+      "title": "SQL Worksheet Connection Label",
+      "properties": {
+        "sqlWorksheetLabel.insertHeader": {
+          "type": "boolean",
+          "default": true,
+          "order": 1,
+          "markdownDescription": "For unsaved worksheets, insert a comment line with the connection name as the first line. VS Code shows this line as the tab title. Saved `.sql` files are never modified."
+        },
+        "sqlWorksheetLabel.headerFormat": {
+          "type": "string",
+          "default": "-- ⛁ ${connection}",
+          "markdownDescription": "Format of the header line. `${connection}` is replaced by the connection name. Must start with `--` so it stays an SQL comment.\n\n⚠ **Keep a distinctive character such as `⛁`.** The extension recognizes its header line by the format. If it contains nothing distinctive besides `--` (e.g. just `-- ${connection}`), any comment in line 1 is treated as the header and replaced with the connection name as soon as the worksheet gets a connection. With a distinctive character, your comment moves down to line 2 instead.",
+          "order": 2
+        }
+      }
+    }
+  }
+}
